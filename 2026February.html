@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年2月課表 | 奇美醫院一般內科</title>
+    <meta name="description" content="奇美醫院一般內科醫學訓練 - 2026年2月課程時程表">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="schedule-page.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>返回首頁</span>
+            </a>
+            <div class="page-title">
+                <h1>2026年 2月</h1>
+                <p>一般醫學內科訓練課程時程表</p>
+            </div>
+            <div class="month-nav">
+                <a href="2026January.html" class="nav-arrow prev" title="上個月">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </a>
+                <span class="current-month">February</span>
+                <a href="#" class="nav-arrow next disabled" title="下個月">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- 分頁導航 -->
+        <div class="tabs-container">
+            <nav class="tabs">
+                <button class="tab active" data-tab="calendar">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>課程行事曆</span>
+                </button>
+                <button class="tab" data-tab="doctors">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>醫師名單</span>
+                </button>
+                <button class="tab" data-tab="oncall">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>醫師班表</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- 課程行事曆面板 -->
+        <div id="calendar-panel" class="tab-panel active">
+            <!-- 桌面版行事曆 -->
+            <div class="calendar-container desktop-only">
+                <div class="calendar-header">
+                    <div class="weekday">一</div>
+                    <div class="weekday">二</div>
+                    <div class="weekday">三</div>
+                    <div class="weekday">四</div>
+                    <div class="weekday">五</div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 手機版列表 -->
+            <div class="list-container mobile-only">
+                <button class="toggle-past-btn" id="toggle-past-btn">
+                    <span>顯示已過期課程</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="past-events-list" id="past-events-list" style="display:none;">
+                    <!-- 動態生成 -->
+                </div>
+                <div class="upcoming-events-list" id="upcoming-events-list">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 圖例 -->
+            <div class="legend">
+                <h3>課程類型</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color bg-morning"></span>
+                        <span>晨會/病例討論</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bg-teaching"></span>
+                        <span>教學活動</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bg-clinic"></span>
+                        <span>教學門診</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bg-skill"></span>
+                        <span>技能演練</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bg-lecture"></span>
+                        <span>學術演講</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bg-grand_round"></span>
+                        <span>Grand Round</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 醫師名單面板 -->
+        <div id="doctors-panel" class="tab-panel">
+            <div class="doctors-section">
+                <!-- PGY CR -->
+                <div class="doctor-group">
+                    <div class="group-header">
+                        <h2>PGY CR</h2>
+                    </div>
+                    <div class="doctor-cards" id="pgy-cr-cards">
+                        <!-- 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- PGY1 -->
+                <div class="doctor-group collapsible">
+                    <button class="group-header" data-target="pgy1-cards">
+                        <h2>PGY1 <span class="count" id="pgy1-count"></span></h2>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </button>
+                    <div class="doctor-cards" id="pgy1-cards" style="display:none;">
+                        <!-- 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- PGY2 -->
+                <div class="doctor-group collapsible">
+                    <button class="group-header" data-target="pgy2-cards">
+                        <h2>PGY2 <span class="count" id="pgy2-count"></span></h2>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </button>
+                    <div class="doctor-cards" id="pgy2-cards" style="display:none;">
+                        <!-- 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- UGY -->
+                <div class="doctor-group collapsible">
+                    <button class="group-header" data-target="ugy-cards">
+                        <h2>UGY <span class="count" id="ugy-count"></span></h2>
+                        <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                    </button>
+                    <div class="doctor-cards" id="ugy-cards" style="display:none;">
+                        <!-- 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- 科別總覽 -->
+                <div class="department-overview">
+                    <h2>科別總覽</h2>
+                    <div class="dept-grid" id="dept-grid">
+                        <!-- 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- 其他資訊 -->
+                <div class="other-info">
+                    <h2>其他</h2>
+                    <ul id="other-info-list">
+                        <!-- 動態生成 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 醫師班表面板 -->
+        <div id="oncall-panel" class="tab-panel">
+            <div class="oncall-images">
+                <div class="oncall-image-wrapper">
+                    <h3>值班表 (Part 1)</h3>
+                    <img src="https://github.com/guguguuuuu/chimeiGM/blob/main/7300Schedule/11502001.jpg?raw=true"
+                        alt="值班表 Part 1" class="oncall-image">
+                </div>
+                <div class="oncall-image-wrapper">
+                    <h3>值班表 (Part 2)</h3>
+                    <img src="https://github.com/guguguuuuu/chimeiGM/blob/main/7300Schedule/11502002.jpg?raw=true"
+                        alt="值班表 Part 2" class="oncall-image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =============== 資料定義 ===============
+        const year = 2026;
+        const month = 1; // 0-indexed (February)
+
+        const holidays = {
+            7: { name: '春節', icon: '🧧' },
+            8: { name: '春節', icon: '🧧' },
+            9: { name: '春節', icon: '🧧' },
+            10: { name: '春節', icon: '🧧' },
+            // 可根據實際假期調整
+        };
+
+        // 課程事件資料
+        const events = [
+            // Week 1 (2/2-2/6)
+            { date: 2, time: '08:00', title: 'PGY CR Teaching', type: 'teaching', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], participants: ['GM全體學員'] } },
+            { date: 2, time: '15:00-16:00', title: '心臟超音波基礎', type: 'course', location: '十樓空橋', details: { instructors: ['林志憲醫師(VS)'], participants: ['全體學員', '內科UGY'] } },
+            { date: 3, time: '08:00', title: '內科部Grand Round', type: 'grand_round', location: '國際會議廳', details: {} },
+            { date: 3, time: '09:00-12:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['楊浚銘主任'], participants: ['Y1曾麟斐3206', 'Y2蔡鎧鴻2702'] } },
+            { date: 3, time: '14:00-17:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['王淑慎醫師'], participants: ['Y1黄亭禎2057', 'Y1黃崢璵3203'] } },
+            { date: 4, time: '08:00', title: '值班案例討論會', type: 'conference', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], notes: '主題：值班急症處理', participants: ['一般內科團隊成員'] } },
+            { date: 4, time: '14:00-17:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['郭妍伶主任'], participants: ['Y1曾宇暘2061', 'Y2方薇瑄2085'] } },
+            { date: 5, time: '08:00', title: '病歷教學及品質檢討會', type: 'quality', location: '九樓空橋', details: { instructors: ['王淑慎醫師'], recorder: '劉紹弘', participants: ['一般內科團隊成員'] } },
+            { date: 5, time: '11:00-12:00', title: '整合病房出院暨跨領域團隊會議', type: 'meeting', location: '九樓空橋', details: { participants: ['9A全體學員', '一般內UGY'] } },
+            { date: 6, time: '07:30', title: '全院性學術演講', type: 'lecture', location: '國際會議廳', details: { instructors: ['教學部 廖家德部長'], notes: '主題：醫學教育新趨勢' } },
+
+            // Week 2 (2/9-2/13) - 春節假期
+            // 2/7-2/10 為春節假期
+
+            // Week 3 (2/16-2/20)
+            { date: 16, time: '08:00', title: '病例討論會', type: 'morning', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], participants: ['GM全體學員'] } },
+            { date: 16, time: '14:00-17:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['黃琪雅醫師'], participants: ['Y1沈哲民2090', 'Y1劉紹弘2057'] } },
+            { date: 17, time: '08:00', title: '內科部Grand Round', type: 'grand_round', location: '國際會議廳', details: {} },
+            { date: 17, time: '09:00-12:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['楊浚銘主任'], participants: ['Y1王逸洹3204', 'Y1陳威良3202'] } },
+            { date: 17, time: '12:00-13:00', title: '資深主治醫師巴林團體', type: 'balint', location: '九樓空橋', details: { instructors: ['張榮哲主任'], participants: ['一般內科UGY', '全體PGY1(已備午餐)'] } },
+            { date: 18, time: '08:00', title: '實證醫學期刊討論會', type: 'journal', location: '九樓空橋', details: { instructors: ['黃琪雅醫師'], presenter: 'PGY1曾麟斐', notes: '攜帶電子裝置', participants: ['一般內科團隊成員'] } },
+            { date: 18, time: '15:00-16:00', title: '呼吸機設定基礎', type: 'course', location: '十樓空橋', details: { instructors: ['張庭嘉醫師(VS)'], participants: ['全體學員', '內科UGY'] } },
+            { date: 19, time: '08:00', title: '病例討論會', type: 'morning', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], presenter: 'UGY郭勇德', participants: ['GM全體學員'] } },
+            { date: 19, time: '11:00-12:00', title: '整合病房出院暨跨領域團隊會議', type: 'meeting', location: '九樓空橋', details: { participants: ['9A全體學員', '一般內UGY'] } },
+            { date: 19, time: '13:30-15:30', title: 'PGY1臨床技能演練 (TRM)', type: 'skill', location: '教學大樓4F臨床技能中心', details: { instructors: ['陳伯榕醫師'], participants: ['蔡伯慶2074', '曾麟斐3206', '曾宇暘2061', '沈哲民2090'] } },
+            { date: 20, time: '07:30', title: '全院性學術演講 (CPC)', type: 'lecture', location: '國際會議廳', details: { instructors: ['胃腸肝膽科楊畯棋醫師'], notes: '主題：臨床病理討論會' } },
+            { date: 20, time: '11:00-12:00', title: '聯合討論會 (感控)', type: 'combined', location: '九樓空橋', details: { instructors: ['王淑慎醫師'], presenter: '劉祐辰', participants: ['全體學員', '內科UGY'] } },
+
+            // Week 4 (2/23-2/27)
+            { date: 23, time: '08:00', title: '值班病例討論會', type: 'conference', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], participants: ['一般內科團隊成員'] } },
+            { date: 23, time: '13:00-14:00', title: 'PGY訓練學員檢討會', type: 'meeting', location: '九樓空橋', details: { instructors: ['黃琪雅醫師', '王淑慎醫師'], participants: ['全體PGY學員'] } },
+            { date: 23, time: '14:00-17:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['黃琪雅醫師'], participants: ['Y1蔡旻錡2078', 'Y1劉祐辰2056'] } },
+            { date: 24, time: '08:00', title: '內科部Grand Round', type: 'grand_round', location: '國際會議廳', details: {} },
+            { date: 24, time: '09:00-12:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['楊浚銘主任'], participants: ['Y1莊堯茗3205', 'Y1黄亭禎2058'] } },
+            { date: 24, time: '14:00-17:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['王淑慎醫師'], participants: ['Y2何信賢2744', 'Y2方薇瑄2085'] } },
+            { date: 25, time: '08:00', title: '病例討論會(全英)', type: 'morning', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], presenter: 'PGY1劉祐辰', participants: ['GM全體學員'] } },
+            { date: 25, time: '15:00-16:00', title: '腎臟替代療法簡介', type: 'course', location: '十樓空橋', details: { instructors: ['莊閔翔醫師(VS)'], participants: ['全體學員', '內科UGY'] } },
+            { date: 26, time: '08:00', title: '實證醫學期刊討論會', type: 'journal', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師'], presenter: 'PGY2黃雅麟', notes: '攜帶電子裝置', participants: ['一般內科團隊成員'] } },
+            { date: 26, time: '11:00-12:00', title: '整合病房出院暨跨領域團隊會議', type: 'meeting', location: '九樓空橋', details: { participants: ['9A全體學員', '一般內UGY'] } },
+            { date: 27, time: '09:00-12:00', title: '教學門診', type: 'clinic', location: '21號診間', details: { instructors: ['葉正發醫師'], participants: ['Y2蔡鎧鴻2702', 'Y2番懷槿2602'] } },
+            { date: 27, time: '11:00-12:00', title: '聯合討論會 (放射)', type: 'combined', location: '九樓空橋', details: { instructors: ['蔡佩芸醫師/楊鎧輿醫師'], presenter: '劉祐辰', participants: ['全體學員', '內科UGY'] } },
+            { date: 27, time: '12:00-13:00', title: '資深主治醫師指導教學', type: 'teaching', location: '九樓空橋', details: { instructors: ['周銘霆顧問'], notes: 'Seminar備餐', participants: [] } },
+        ];
+
+        // 醫師名單資料
+        const doctorSchedule = {
+            pgy_cr: [
+                { student: '蔡佩芸2857', teacher: 'PGY CR', period: '', department: 'PGY CR' }
+            ],
+            pgy1: [
+                { student: '劉紹弘2057', teacher: '郭妍伶5052, 葉正發6359', period: '114.11-115.01', department: '一般內' },
+                { student: '劉祐辰2056', teacher: '王淑慎6496', period: '114.11-115.01', department: '一般內' },
+                { student: '曾麟斐3206', teacher: '黃琪雅3856', period: '114.11-115.01', department: '一般內' },
+                { student: '陳威良3202', teacher: '莊閔翔3673', period: '114.12-115.02', department: '腎臟' },
+                { student: '陳揚恩2082', teacher: '蔡家宏6904', period: '114.11-115.01', department: '感染' },
+                { student: '王亭尹3207', teacher: '陳宏睿5515', period: '114.11-115.01', department: '感染' },
+                { student: '曾宇暘2061', teacher: '張庭嘉3827', period: '114.11-115.01', department: '胸腔' },
+                { student: '沈哲民2090', teacher: '林泱瀚6393', period: '114.10-114.12', department: '胸腔' },
+                { student: '蔡旻錡2078', teacher: '馮意哲5765', period: '114.11-115.01', department: '胃腸' },
+                { student: '黃崢璵3203', teacher: '吳佩叡3573, 王品貽6902', period: '114.11-115.01', department: '胃腸' },
+                { student: '王逸洹3204', teacher: '楊浚銘5464, 謝孟倉6502', period: '114.12-115.02', department: '神內' },
+                { student: '莊堯茗3205', teacher: '葉珀秀5150, 黃至誠6810', period: '114.12-115.02', department: '神內' },
+                { student: '黄亭禎2058', teacher: '洪俊聲6511, 張瑋婷6698', period: '114.11-115.01', department: '心內' },
+            ],
+            pgy2: [
+                { student: '蔡芝蓉2633', teacher: '楊勝翔6619, 林冠宏6714', period: '114.10-114.12', department: '神內' },
+                { student: '蔡鎧鴻2702', teacher: '郭雨萱6360', period: '114.11-115.01', department: '血腫' },
+                { student: '番懷槿2602', teacher: '吳鴻昌6507', period: '114.11-115.01', department: '血腫' },
+                { student: '盧思云2619', teacher: '楊畯棋6732', period: '114.10-114.12', department: '胃腸' },
+                { student: '黃雅麟2634', teacher: '蔡家宏6904', period: '114.11-115.01', department: '感染' },
+                { student: '何信賢2744', teacher: '陳宏睿5515', period: '114.11-115.05', department: '感染' },
+                { student: '黃俊華2743', teacher: '張庭嘉3827', period: '114.11-115.01', department: '胸腔' },
+                { student: '曾菀榆2608', teacher: '楊翊群3554', period: '114.11-115.01', department: '胸腔' },
+                { student: '黃舜瑜2630', teacher: '簡志強5842', period: '114.12-115.06', department: '腎臟' },
+                { student: '方薇瑄2085', teacher: '林志憲3820, 曾冠叡3923', period: '114.12-115.03', department: '心內' },
+            ],
+            ugy: [
+                { student: '中山後醫 郭勇德(6118)', teacher: '王淑慎', period: '2/1-2/14', department: '一般內' },
+                { student: '中山後醫 劉林昌(3189)', teacher: '黃琪雅', period: '2/15-2/28', department: '一般內' }
+            ],
+            other: [
+                'PGY1劉紹弘 1/31入伍(6個月)',
+                '2/7-2/12 春節連假',
+            ]
+        };
+
+        // 課程類型顏色
+        const eventTypeColors = {
+            conference: 'bg-conference',
+            lecture: 'bg-lecture',
+            course: 'bg-course',
+            skill: 'bg-skill',
+            clinic: 'bg-clinic',
+            meeting: 'bg-meeting',
+            teaching: 'bg-teaching',
+            morning: 'bg-morning',
+            journal: 'bg-journal',
+            quality: 'bg-quality',
+            combined: 'bg-combined',
+            grand_round: 'bg-grand_round',
+            balint: 'bg-balint',
+            workshop: 'bg-workshop'
+        };
+
+        // 科別圖示與顏色
+        const deptIcons = {
+            '一般內': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-GM.png',
+            '胸腔': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-Chest.png',
+            '腎臟': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-Nephro.png',
+            '胃腸': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-GI.png',
+            '感染': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-INF.png',
+            '神內': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-neurology.png',
+            '心內': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-CV.png',
+            '血腫': 'https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CM-Oncology.png'
+        };
+
+        const deptColors = {
+            '一般內': { bg: 'bg-blue-100', text: 'text-blue-800', border: 'border-blue-500' },
+            '胸腔': { bg: 'bg-sky-100', text: 'text-sky-800', border: 'border-sky-500' },
+            '腎臟': { bg: 'bg-green-100', text: 'text-green-800', border: 'border-green-500' },
+            '胃腸': { bg: 'bg-amber-100', text: 'text-amber-800', border: 'border-amber-500' },
+            '感染': { bg: 'bg-red-100', text: 'text-red-800', border: 'border-red-500' },
+            '神內': { bg: 'bg-purple-100', text: 'text-purple-800', border: 'border-purple-500' },
+            '心內': { bg: 'bg-pink-100', text: 'text-pink-800', border: 'border-pink-500' },
+            '血腫': { bg: 'bg-rose-100', text: 'text-rose-800', border: 'border-rose-500' }
+        };
+
+        // =============== 初始化 ===============
+        document.addEventListener('DOMContentLoaded', function () {
+            initTabs();
+            generateCalendar();
+            generateListView();
+            generateDoctorsList();
+            initTooltips();
+        });
+
+        // =============== 分頁功能 ===============
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 更新分頁狀態
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // 更新面板
+                    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                    document.getElementById(`${tab.dataset.tab}-panel`).classList.add('active');
+                });
+            });
+
+            // 醫師名單展開/收合
+            document.querySelectorAll('.doctor-group.collapsible .group-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const target = document.getElementById(header.dataset.target);
+                    const isVisible = target.style.display !== 'none';
+                    target.style.display = isVisible ? 'none' : 'grid';
+                    header.querySelector('.toggle-icon').classList.toggle('rotated', !isVisible);
+                });
+            });
+
+            // 過期課程展開
+            const togglePastBtn = document.getElementById('toggle-past-btn');
+            if (togglePastBtn) {
+                togglePastBtn.addEventListener('click', () => {
+                    const list = document.getElementById('past-events-list');
+                    const isVisible = list.style.display !== 'none';
+                    list.style.display = isVisible ? 'none' : 'block';
+                    togglePastBtn.classList.toggle('open', !isVisible);
+                });
+            }
+        }
+
+        // =============== 行事曆生成 ===============
+        function generateCalendar() {
+            const container = document.getElementById('calendar-grid');
+            if (!container) return;
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const firstDay = new Date(year, month, 1).getDay();
+            const startOffset = (firstDay + 6) % 7; // 轉換為週一開始
+
+            let html = '';
+
+            // 添加空白格子
+            for (let i = 0; i < startOffset; i++) {
+                html += '<div class="calendar-cell empty"></div>';
+            }
+
+            // 添加日期格子
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayOfWeek = new Date(year, month, day).getDay();
+                if (dayOfWeek === 0 || dayOfWeek === 6) continue; // 跳過週末
+
+                const dayEvents = events.filter(e => e.date === day);
+                const holiday = holidays[day];
+
+                html += `<div class="calendar-cell ${holiday ? 'holiday' : ''}">
+                    <div class="cell-header">
+                        <span class="day-number">${day}</span>
+                        ${holiday ? `<span class="holiday-badge">${holiday.icon} ${holiday.name}</span>` : ''}
+                    </div>
+                    <div class="cell-events">`;
+
+                if (dayEvents.length > 0) {
+                    dayEvents.sort((a, b) => a.time.localeCompare(b.time)).forEach(event => {
+                        const colorClass = eventTypeColors[event.type] || 'bg-default';
+                        const tooltipContent = createTooltipContent(event);
+                        html += `
+                            <div class="event-item ${colorClass}" data-tippy-content='${tooltipContent.replace(/'/g, "&apos;")}'>
+                                <span class="event-time">${event.time}</span>
+                                <span class="event-title">${event.title}</span>
+                            </div>`;
+                    });
+                }
+
+                html += '</div></div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // =============== 列表視圖生成 ===============
+        function generateListView() {
+            const pastContainer = document.getElementById('past-events-list');
+            const upcomingContainer = document.getElementById('upcoming-events-list');
+            if (!pastContainer || !upcomingContainer) return;
+
+            const today = new Date();
+            const currentDay = today.getMonth() === month && today.getFullYear() === year ? today.getDate() : 0;
+            const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+
+            let pastHTML = '';
+            let upcomingHTML = '';
+
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(year, month, day);
+                if (date.getDay() === 0 || date.getDay() === 6) continue;
+
+                const dayEvents = events.filter(e => e.date === day);
+                const holiday = holidays[day];
+
+                if (dayEvents.length === 0 && !holiday) continue;
+
+                let dayHTML = `
+                    <div class="list-day">
+                        <div class="list-day-header">
+                            <span class="list-date">${month + 1}月 ${day}日</span>
+                            <span class="list-weekday">星期${weekdays[date.getDay()]}</span>
+                            ${holiday ? `<span class="holiday-tag">${holiday.icon} ${holiday.name}</span>` : ''}
+                        </div>
+                        <div class="list-events">`;
+
+                dayEvents.sort((a, b) => a.time.localeCompare(b.time)).forEach(event => {
+                    const colorClass = eventTypeColors[event.type] || 'bg-default';
+                    const tooltipContent = createTooltipContent(event);
+                    dayHTML += `
+                        <div class="list-event ${colorClass}" data-tippy-content='${tooltipContent.replace(/'/g, "&apos;")}'>
+                            <div class="event-main">
+                                <span class="event-title">${event.title}</span>
+                                <span class="event-time">${event.time}</span>
+                            </div>
+                            <div class="event-location">
+                                <i class="fa-solid fa-location-dot"></i> ${event.location}
+                            </div>
+                        </div>`;
+                });
+
+                dayHTML += '</div></div>';
+
+                if (day < currentDay) {
+                    pastHTML += dayHTML;
+                } else {
+                    upcomingHTML += dayHTML;
+                }
+            }
+
+            pastContainer.innerHTML = pastHTML || '<p class="no-events">無已過期課程</p>';
+            upcomingContainer.innerHTML = upcomingHTML || '<p class="no-events">本月課程已全部結束</p>';
+        }
+
+        // =============== 醫師名單生成 ===============
+        function generateDoctorsList() {
+            // PGY CR
+            renderDoctorCards('pgy-cr-cards', doctorSchedule.pgy_cr, 'cr');
+
+            // PGY1
+            renderDoctorCards('pgy1-cards', doctorSchedule.pgy1, 'pgy1');
+            document.getElementById('pgy1-count').textContent = `共 ${doctorSchedule.pgy1.length} 人`;
+
+            // PGY2
+            renderDoctorCards('pgy2-cards', doctorSchedule.pgy2, 'pgy2');
+            document.getElementById('pgy2-count').textContent = `共 ${doctorSchedule.pgy2.length} 人`;
+
+            // UGY
+            renderDoctorCards('ugy-cards', doctorSchedule.ugy, 'ugy');
+            document.getElementById('ugy-count').textContent = `共 ${doctorSchedule.ugy.length} 人`;
+
+            // 科別總覽
+            generateDeptOverview();
+
+            // 其他資訊
+            const otherList = document.getElementById('other-info-list');
+            if (otherList) {
+                otherList.innerHTML = doctorSchedule.other.map(item => `<li>${item}</li>`).join('');
+            }
+        }
+
+        function renderDoctorCards(containerId, doctors, type) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const typeLabels = { cr: 'CR', pgy1: 'Y1', pgy2: 'Y2', ugy: 'UGY' };
+            const typeColors = {
+                cr: { bg: 'purple', text: 'purple' },
+                pgy1: { bg: 'indigo', text: 'indigo' },
+                pgy2: { bg: 'teal', text: 'teal' },
+                ugy: { bg: 'orange', text: 'orange' }
+            };
+
+            container.innerHTML = doctors.map(doc => `
+                <div class="doctor-card">
+                    <div class="card-header">
+                        <div class="avatar bg-${typeColors[type].bg}">${typeLabels[type]}</div>
+                        <div class="info">
+                            <h4>${doc.student}</h4>
+                            ${doc.department !== 'PGY CR' ? `<span class="dept-badge">${doc.department}</span>` : ''}
+                        </div>
+                    </div>
+                    ${doc.teacher !== 'PGY CR' ? `
+                    <div class="card-body">
+                        <p><strong>臨床教師：</strong>${doc.teacher}</p>
+                        <p><strong>訓練期間：</strong>${doc.period}</p>
+                    </div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function generateDeptOverview() {
+            const container = document.getElementById('dept-grid');
+            if (!container) return;
+
+            const allDoctors = [...doctorSchedule.pgy1, ...doctorSchedule.pgy2, ...doctorSchedule.ugy];
+            const deptSummary = {};
+
+            allDoctors.forEach(doc => {
+                if (doc.department && doc.department !== 'PGY CR') {
+                    if (!deptSummary[doc.department]) {
+                        deptSummary[doc.department] = { pgy1: 0, pgy2: 0, ugy: 0, total: 0 };
+                    }
+                    deptSummary[doc.department].total++;
+                    if (doctorSchedule.pgy1.includes(doc)) deptSummary[doc.department].pgy1++;
+                    if (doctorSchedule.pgy2.includes(doc)) deptSummary[doc.department].pgy2++;
+                    if (doctorSchedule.ugy.includes(doc)) deptSummary[doc.department].ugy++;
+                }
+            });
+
+            container.innerHTML = Object.entries(deptSummary).sort().map(([dept, summary]) => `
+                <div class="dept-card">
+                    <img src="${deptIcons[dept] || ''}" alt="${dept}" class="dept-icon">
+                    <h4>${dept}</h4>
+                    <p class="total">共 ${summary.total} 人</p>
+                    <div class="breakdown">
+                        ${summary.pgy1 > 0 ? `<span class="pgy1">${summary.pgy1} Y1</span>` : ''}
+                        ${summary.pgy2 > 0 ? `<span class="pgy2">${summary.pgy2} Y2</span>` : ''}
+                        ${summary.ugy > 0 ? `<span class="ugy">${summary.ugy} UGY</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =============== Tooltip 內容 ===============
+        function createTooltipContent(event) {
+            let html = `<div class="tooltip-content">
+                <h3>${event.title}</h3>
+                <p><i class="fa-regular fa-clock"></i> ${event.time}</p>
+                <p><i class="fa-solid fa-location-dot"></i> ${event.location}</p>`;
+
+            const d = event.details;
+            if (d.instructors && d.instructors.length) {
+                html += `<p><i class="fa-solid fa-user-tie"></i> <strong>指導教師：</strong>${d.instructors.join('、 ')}</p>`;
+            }
+            if (d.presenter) {
+                html += `<p><i class="fa-solid fa-microphone"></i> <strong>報告者：</strong>${d.presenter}</p>`;
+            }
+            if (d.recorder) {
+                html += `<p><i class="fa-solid fa-pen"></i> <strong>記錄者：</strong>${d.recorder}</p>`;
+            }
+            if (d.participants && d.participants.length) {
+                html += `<p><i class="fa-solid fa-users"></i> <strong>參與學員：</strong>${d.participants.join('、 ')}</p>`;
+            }
+            if (d.notes) {
+                html += `<p><i class="fa-solid fa-note-sticky"></i> <strong>備註：</strong>${d.notes}</p>`;
+            }
+
+            html += '</div>';
+            return html;
+        }
+
+        // =============== Tippy 初始化 ===============
+        function initTooltips() {
+            tippy('[data-tippy-content]', {
+                content(reference) {
+                    return reference.getAttribute('data-tippy-content');
+                },
+                allowHTML: true,
+                theme: 'light',
+                interactive: true,
+                animation: 'scale-subtle',
+                placement: 'auto',
+                delay: [100, 200],
+                trigger: 'mouseenter click',
+                hideOnClick: true,
+                maxWidth: 350
+            });
+        }
+    </script>
+</body>
+
+</html>

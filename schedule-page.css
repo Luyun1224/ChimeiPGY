@@ -1,0 +1,859 @@
+/* ===========================================
+   月份課表頁面專用樣式
+   =========================================== */
+
+/* =============== 頁面 Header =============== */
+.page-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-teal);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    background: rgba(42, 157, 143, 0.1);
+    border-radius: 10px;
+    transition: var(--transition-fast);
+}
+
+.back-btn:hover {
+    background: rgba(42, 157, 143, 0.2);
+}
+
+.page-title {
+    text-align: center;
+    flex: 1;
+}
+
+.page-title h1 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.page-title p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-arrow {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.nav-arrow:hover:not(.disabled) {
+    background: #e5e7eb;
+    color: var(--text-primary);
+}
+
+.nav-arrow.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.current-month {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* =============== 分頁導航 =============== */
+.tabs-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+}
+
+.tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.tab:hover {
+    background: #f3f4f6;
+}
+
+.tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.tab i {
+    font-size: 1rem;
+}
+
+/* =============== 分頁面板 =============== */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* =============== 行事曆 =============== */
+.calendar-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--glass-shadow);
+    margin-bottom: 1rem;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+.calendar-cell {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.75rem;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-cell.empty {
+    background: #f9fafb;
+    border-color: transparent;
+}
+
+.calendar-cell.holiday {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.cell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.day-number {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.holiday-badge {
+    font-size: 0.7rem;
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.cell-events {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.event-item {
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-size: 0.75rem;
+}
+
+.event-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.event-time {
+    display: block;
+    font-weight: 600;
+    opacity: 0.9;
+    font-size: 0.65rem;
+}
+
+.event-title {
+    display: block;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 事件類型顏色 */
+.bg-morning {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.bg-teaching {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.bg-clinic {
+    background: #cffafe;
+    color: #0e7490;
+}
+
+.bg-skill {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.bg-lecture {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.bg-grand_round {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.bg-conference {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.bg-meeting {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.bg-journal {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.bg-quality {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.bg-combined {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.bg-balint {
+    background: #ecfccb;
+    color: #3f6212;
+}
+
+.bg-course {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.bg-workshop {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.bg-default {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* =============== 列表視圖 (手機版) =============== */
+.list-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.toggle-past-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.toggle-past-btn i {
+    transition: transform 0.3s ease;
+}
+
+.toggle-past-btn.open i {
+    transform: rotate(180deg);
+}
+
+.past-events-list {
+    opacity: 0.6;
+    margin-bottom: 1rem;
+}
+
+.list-day {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.list-day-header {
+    background: #f9fafb;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.list-date {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.list-weekday {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.holiday-tag {
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-left: auto;
+}
+
+.list-events {
+    padding: 0.5rem;
+}
+
+.list-event {
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+}
+
+.list-event:last-child {
+    margin-bottom: 0;
+}
+
+.list-event .event-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.list-event .event-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex: 1;
+}
+
+.list-event .event-time {
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.list-event .event-location {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.no-events {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 2rem;
+}
+
+/* =============== 圖例 =============== */
+.legend {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.legend h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+/* =============== 醫師名單 =============== */
+.doctors-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.doctor-group {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: #f3f4f6;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.doctor-group.collapsible .group-header {
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    font-family: inherit;
+    transition: var(--transition-fast);
+}
+
+.doctor-group.collapsible .group-header:hover {
+    background: #e5e7eb;
+}
+
+.group-header h2 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.group-header .count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+.group-header .toggle-icon {
+    transition: transform 0.3s ease;
+    color: var(--text-secondary);
+}
+
+.group-header .toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+
+.doctor-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.doctor-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: var(--transition-fast);
+}
+
+.doctor-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.doctor-card .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.doctor-card .avatar.bg-purple {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+}
+
+.doctor-card .avatar.bg-indigo {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.doctor-card .avatar.bg-teal {
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+}
+
+.doctor-card .avatar.bg-orange {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.doctor-card .info h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.doctor-card .dept-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    background: #f3f4f6;
+    color: var(--text-secondary);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.doctor-card .card-body {
+    padding: 0 1rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.doctor-card .card-body p {
+    margin: 0.25rem 0;
+}
+
+/* 科別總覽 */
+.department-overview {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.department-overview h2 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.dept-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: var(--transition-fast);
+}
+
+.dept-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dept-card .dept-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.5rem;
+    object-fit: contain;
+}
+
+.dept-card h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.dept-card .total {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.dept-card .breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dept-card .breakdown span {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.dept-card .breakdown .pgy1 {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.dept-card .breakdown .pgy2 {
+    background: #ccfbf1;
+    color: #0d9488;
+}
+
+.dept-card .breakdown .ugy {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* 其他資訊 */
+.other-info {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.other-info h2 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+    border-left: 4px solid #f59e0b;
+}
+
+.other-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.other-info li {
+    padding: 0.5rem 0.75rem;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* =============== 班表圖片 =============== */
+.oncall-images {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.oncall-image-wrapper {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.oncall-image-wrapper h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.oncall-image {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* =============== Tooltip =============== */
+.tippy-box[data-theme~='light'] {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+.tooltip-content {
+    padding: 0.5rem;
+    max-width: 300px;
+}
+
+.tooltip-content h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.tooltip-content p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0.35rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.tooltip-content i {
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* =============== 響應式設計 =============== */
+.desktop-only {
+    display: block;
+}
+
+.mobile-only {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .desktop-only {
+        display: none;
+    }
+
+    .mobile-only {
+        display: block;
+    }
+
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .back-btn {
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+    }
+
+    .month-nav {
+        order: 1;
+    }
+
+    .tab span {
+        display: none;
+    }
+
+    .tab i {
+        font-size: 1.2rem;
+    }
+
+    .doctor-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title h1 {
+        font-size: 1.25rem;
+    }
+
+    .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

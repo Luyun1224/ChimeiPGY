@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇美醫院一般內科醫學訓練示範中心</title>
+    <meta name="description" content="奇美醫療財團法人奇美醫院一般內科醫學訓練示範中心 - PGY內科課程時程表與公告">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 管理員登入 Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content admin-modal-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fa-solid fa-user-shield"></i> 管理員登入</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-password">管理員密碼</label>
+                    <input type="password" id="admin-password" placeholder="請輸入密碼" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登入</button>
+            </form>
+            <p id="login-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- 公告編輯 Modal -->
+    <div id="announcement-edit-modal" class="modal">
+        <div class="modal-content announcement-edit-content">
+            <span class="modal-close">&times;</span>
+            <h2><i class="fa-solid fa-bullhorn"></i> 公告管理</h2>
+            <div class="announcement-list-edit" id="announcement-list-edit">
+                <!-- 動態生成 -->
+            </div>
+            <div class="add-announcement">
+                <h3>新增公告</h3>
+                <div class="form-group">
+                    <label for="new-announcement-type">類型</label>
+                    <select id="new-announcement-type">
+                        <option value="info">一般公告</option>
+                        <option value="warning">重要通知</option>
+                        <option value="success">好消息</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="new-announcement-text">內容</label>
+                    <input type="text" id="new-announcement-text" placeholder="輸入公告內容">
+                </div>
+                <button class="btn btn-success" onclick="addAnnouncement()">
+                    <i class="fa-solid fa-plus"></i> 新增
+                </button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="saveAnnouncements()">
+                    <i class="fa-solid fa-save"></i> 儲存變更
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CHIMEI%20LOGO.png" alt="奇美醫院 Logo"
+                    class="header-logo">
+                <div class="header-text">
+                    <h1>奇美醫療財團法人奇美醫院</h1>
+                    <p class="subtitle">一般內科醫學訓練示範中心</p>
+                </div>
+                <button id="admin-btn" class="admin-btn" title="管理員登入">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 公告輪播區 -->
+        <section class="announcement-section">
+            <div class="announcement-header">
+                <h2><i class="fa-solid fa-bullhorn"></i> 重要公告</h2>
+                <button id="edit-announcement-btn" class="edit-btn admin-only" style="display:none;">
+                    <i class="fa-solid fa-edit"></i> 編輯
+                </button>
+            </div>
+            <div class="announcement-carousel" id="announcement-carousel">
+                <div class="announcement-slides" id="announcement-slides">
+                    <!-- 動態生成 -->
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" onclick="prevSlide()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="carousel-dots" id="carousel-dots"></div>
+                    <button class="carousel-btn next" onclick="nextSlide()">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速連結區 -->
+        <section class="quick-links-section">
+            <h2><i class="fa-solid fa-book-medical"></i> 核心能力導向訓練</h2>
+            <div class="quick-links-grid">
+                <a href="https://guguguuuuu.github.io/chimeiGM/training" class="quick-link-card bg-green"
+                    target="_blank">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>訓練指南</h3>
+                        <p>一般醫學內科</p>
+                    </div>
+                </a>
+                <a href="https://guguguuuuu.github.io/chimeiGM/EPAs" class="quick-link-card bg-pink" target="_blank">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>信賴等級 EPAs</h3>
+                        <p>PGY臨床能力</p>
+                    </div>
+                </a>
+                <a href="https://guguguuuuu.github.io/chimeiGM/Milestone" class="quick-link-card bg-purple"
+                    target="_blank">
+                    <div class="card-icon">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>里程碑評量</h3>
+                        <p>PGY Milestone</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 月份課表區 -->
+        <section class="schedule-section">
+            <h2><i class="fa-solid fa-graduation-cap"></i> 畢業後一般內科醫學訓練</h2>
+
+            <!-- 近期月份 (最近6個月) -->
+            <div class="schedule-group">
+                <h3 class="schedule-group-title">近期課表</h3>
+                <div class="schedule-grid" id="recent-schedules">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 歷史月份 (可展開) -->
+            <div class="schedule-group archive-group">
+                <button class="archive-toggle" id="archive-toggle">
+                    <span><i class="fa-solid fa-clock-rotate-left"></i> 查看歷史課表</span>
+                    <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                </button>
+                <div class="schedule-grid archive-grid" id="archive-schedules" style="display:none;">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 師資培育計畫 -->
+        <section class="training-section">
+            <h2><i class="fa-solid fa-chalkboard-user"></i> 一般醫學師資培育計畫</h2>
+            <div class="plan-container">
+                <div class="plan-card">
+                    <h3>一般醫學教師研習營</h3>
+                    <div class="plan-items">
+                        <a href="#" data-modal-target="workshop-modal" class="plan-button bg-workshop">
+                            <span class="plan-date">5/24</span>
+                            <span class="plan-year">2025</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="plan-card">
+                    <h3>臨床教學實務訓練</h3>
+                    <div class="plan-items">
+                        <a href="#" data-modal-target="practice-i-modal" class="plan-button bg-plan-i">
+                            <span class="plan-label">I</span>
+                            <span class="plan-text">第一梯次</span>
+                            <span class="plan-period">2025/5-7月</span>
+                        </a>
+                        <a href="#" data-modal-target="practice-ii-modal" class="plan-button bg-plan-ii">
+                            <span class="plan-label">II</span>
+                            <span class="plan-text">第二梯次</span>
+                            <span class="plan-period">2025/7-9月</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 聯絡資訊 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/4200-LOGO%20BLUE1.png"
+                    alt="教學部 Logo" class="footer-logo">
+                <div class="contact-details">
+                    <p><i class="fa-solid fa-user"></i> 教學部 王嬿茹</p>
+                    <p><i class="fa-solid fa-phone"></i> 06-2812811分機57427</p>
+                    <p><i class="fa-solid fa-envelope"></i> a11017@mail.chimei.org.tw</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 彈出視窗區域 -->
+    <div id="workshop-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>一般醫學教師研習營 (2025/5/24)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/7-ACGME01.jpg" alt="研習營議程第一頁"
+                class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/7-ACGME02.jpg" alt="研習營議程第二頁"
+                class="agenda-image">
+        </div>
+    </div>
+
+    <div id="practice-i-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>臨床教學實務訓練 I (2025/5-7月)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-001.JPG" alt="實務訓練 I 課表第一頁"
+                class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-002.JPG" alt="實務訓練 I 課表第二頁"
+                class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-003.JPG" alt="實務訓練 I 課表第三頁"
+                class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-004.JPG" alt="實務訓練 I 課表第四頁"
+                class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-005.JPG" alt="實務訓練 I 課表第五頁"
+                class="agenda-image">
+        </div>
+    </div>
+
+    <div id="practice-ii-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>臨床教學實務訓練 II (2025/7-9月)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-001.JPG"
+                alt="實務訓練 II 課表第一頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-002.JPG"
+                alt="實務訓練 II 課表第二頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-003.JPG"
+                alt="實務訓練 II 課表第三頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-004.JPG"
+                alt="實務訓練 II 課表第四頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-005.JPG"
+                alt="實務訓練 II 課表第五頁" class="agenda-image">
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

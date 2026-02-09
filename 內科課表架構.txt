@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇美醫院一般內科醫學訓練示範中心</title>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- 整體頁面樣式 --- */
+        body {
+            font-family: 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', sans-serif;
+            background-color: #f7f8fc;
+            background-image: linear-gradient(to top, #f7f8fc 0%, #eef1f5 100%);
+            margin: 0;
+            padding: 3rem 1rem;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* --- 主要內容容器 --- */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* --- Logo 樣式 --- */
+        .header-logo {
+            max-width: 350px;
+            height: auto;
+            margin: 0 auto 2rem auto;
+            display: block;
+        }
+
+        /* --- 大標題樣式 (h1) --- */
+        h1 {
+            color: #333333;
+            margin-bottom: 4rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .main-title,
+        .sub-title {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #597a9d;
+        }
+        
+        /* --- 區塊標題樣式 (h2) --- */
+        h2 {
+            color: #4a4a4a;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 2.5rem; /* 縮小間距 */
+            margin-bottom: 1.5rem;
+            text-align: left;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* --- 按鈕連結的容器 (共用) --- */
+        .schedule-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center; /* 讓所有按鈕群組都置中 */
+        }
+        
+        /* --- 月份/功能按鈕共用樣式 --- */
+        .month-button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem; /* 增加內部間距 */
+            text-decoration: none;
+            border-radius: 20px; /* 圓角稍微加大 */
+            width: 160px; /* 稍微加寬以容納中文 */
+            height: 140px;
+            color: #444;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .month-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .month-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* --- 按鈕內部文字樣式 --- */
+        /* 主視覺 (數字或圖示) */
+        .month-digit {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #333;
+            opacity: 0.85;
+        }
+        
+        /* 用於核心能力的圖示樣式 */
+        .competency-icon {
+            font-size: 3rem;
+            margin-bottom: 0.2rem;
+            color: #333;
+            opacity: 0.8;
+        }
+
+        /* 主要文字 (月份名或功能名) */
+        .month-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* 次要文字 (年份或說明) */
+        .month-year {
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #666;
+        }
+
+        /* --- 師資培育計畫特定樣式 --- */
+        .plan-container {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .plan-grid {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 280px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.07);
+            transition: all 0.3s ease;
+        }
+        
+        .plan-grid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+        }
+        
+        .plan-grid h3 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .date-button .date-main {
+             font-size: 2.5rem;
+             font-weight: 700;
+             line-height: 1.2;
+        }
+        .date-button .date-year {
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        /* --- 背景漸層色彩 (馬卡龍色系調整) --- */
+        /* 核心能力 (馬卡龍淺色系，溫和不刺眼) */
+        /* 淺綠色 (Training) */
+        .bg-macaron-green { 
+            background-color: #dcfce7; /* 基礎色，避免漸層不支援 */
+            background-image: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); 
+            color: #166534; /* 深綠色文字 */
+        } 
+        /* 淺粉色 (EPAs) */
+        .bg-macaron-pink { 
+            background-color: #fce7f3;
+            background-image: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            color: #9d174d; /* 深粉紅文字 */
+        } 
+        /* 淺紫色 (Milestone) */
+        .bg-macaron-purple { 
+            background-color: #f3e8ff;
+            background-image: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            color: #6b21a8; /* 深紫色文字 */
+        }
+
+        /* 月份色彩 */
+        .bg-february { background-image: linear-gradient(135deg, #ccfbf1 0%, #5eead4 100%); color: #134e4a; } /* 湖水綠 (Teal) */
+        .bg-january { background-image: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%); color: #7f1d1d; } /* 淡紅色 (Rose) */
+        .bg-december { background-image: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%); color: #1e3a8a; } /* 淺藍色 */
+        .bg-november { background-image: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); color: #3730a3; } /* 淺藍紫 */
+        .bg-october { background-image: linear-gradient(135deg, #fef9c3 0%, #fde047 100%); color: #854d0e; } /* 淺黃 */
+        .bg-september { background-image: linear-gradient(135deg, #ecfccb 0%, #bef264 100%); color: #3f6212; } /* 淺萊姆綠 */
+        .bg-august { background-image: linear-gradient(135deg, #ffedd5 0%, #fdba74 100%); color: #9a3412; } /* 淺橘 */
+        
+        /* 師資培育 (原有色彩) */
+        .bg-plan-i { background-image: linear-gradient(135deg, #fee2e2 0%, #fca5a5 100%); }
+        .bg-plan-ii { background-image: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%); }
+        .bg-workshop { background-image: linear-gradient(135deg, #f3e8ff 0%, #d8b4fe 100%); }
+
+        /* --- 聯絡資訊樣式 --- */
+        .contact-info {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .contact-logo {
+            max-width: 100px;
+            height: auto;
+            flex-shrink: 0;
+        }
+        .contact-details p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #5f6368;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        .contact-details i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* --- 彈出式視窗 (Modal) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .modal-close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+        .modal-close:hover,
+        .modal-close:focus {
+            color: black;
+            text-decoration: none;
+        }
+        .modal h2 {
+            text-align: center;
+            margin-top: 0;
+            border: none;
+        }
+        .agenda-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* --- 響應式設計 --- */
+        @media (max-width: 768px) {
+            .plan-container {
+                flex-direction: column;
+            }
+            .contact-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-details p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 2.5rem 1rem;
+            }
+            .header-logo {
+                max-width: 250px;
+            }
+            .main-title, .sub-title {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            .schedule-links {
+                gap: 1rem;
+            }
+            .month-button {
+                width: 130px;
+                height: 120px;
+            }
+            .month-digit, .competency-icon {
+                 font-size: 2.5rem;
+            }
+            .month-name {
+                font-size: 0.9rem;
+            }
+            .month-year {
+                font-size: 0.75rem;
+            }
+            
+            /* 師資培育計畫在手機上的調整 */
+            .plan-grid .schedule-links {
+                flex-direction: row;
+            }
+            .plan-grid .month-button {
+                width: 110px;
+                height: 100px;
+            }
+            .pgym-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                justify-items: center;
+            }
+            .pgym-links .month-button {
+                width: 130px; 
+                height: 110px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/CHIMEI%20LOGO.png" alt="奇美醫院 Logo" class="header-logo">
+
+        <h1>
+            <span class="main-title">奇美醫療財團法人奇美醫院</span>
+            <span class="sub-title">一般內科醫學訓練示範中心</span>
+        </h1>
+
+        <!-- 區塊一：核心能力導向訓練 -->
+        <div class="training-section">
+            <h2><i class="fa-solid fa-book-medical" style="color: #2a9d8f;"></i>核心能力導向訓練</h2>
+            <div class="schedule-links">
+                <!-- 按鈕 1: 訓練指南 (馬卡龍綠) -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/training" class="month-button bg-macaron-green" target="_blank">
+                    <i class="fa-solid fa-clipboard-list competency-icon" style="color: #166534;"></i>
+                    <span class="month-name" style="color: #14532d;">訓練指南</span>
+                    <span class="month-year" style="color: #15803d;">一般醫學內科</span>
+                </a>
+                <!-- 按鈕 2: EPAs (馬卡龍粉) -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/EPAs" class="month-button bg-macaron-pink" target="_blank">
+                    <i class="fa-solid fa-user-check competency-icon" style="color: #be185d;"></i>
+                    <span class="month-name" style="color: #831843;">信賴等級 EPAs</span>
+                    <span class="month-year" style="color: #9d174d;">PGY臨床能力</span>
+                </a>
+                <!-- 按鈕 3: Milestone (馬卡龍紫) -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/Milestone" class="month-button bg-macaron-purple" target="_blank">
+                    <i class="fa-solid fa-flag-checkered competency-icon" style="color: #7e22ce;"></i>
+                    <span class="month-name" style="color: #581c87;">里程碑評量</span>
+                    <span class="month-year" style="color: #6b21a8;">PGY Milestone</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 區塊二：畢業後一般內科醫學訓練 -->
+        <div class="training-section">
+            <h2><i class="fa-solid fa-graduation-cap" style="color: #1d72b1;"></i>畢業後一般內科醫學訓練</h2>
+            
+            <!-- 2026年 區塊 -->
+            <div class="schedule-links pgym-links" style="margin-bottom: 1.5rem;">
+                <!-- 2026年2月按鈕 -->
+                <a href="2026February.html" class="month-button bg-february">
+                    <span class="month-digit" style="color: #0f766e;">2</span>
+                    <span class="month-name" style="color: #134e4a;">February</span>
+                    <span class="month-year" style="color: #0d9488;">2026</span>
+                </a>
+                <!-- 2026年1月按鈕 (連結已更新) -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/2026January.html" class="month-button bg-january">
+                    <span class="month-digit" style="color: #9f1239;">1</span>
+                    <span class="month-name" style="color: #881337;">January</span>
+                    <span class="month-year" style="color: #be123c;">2026</span>
+                </a>
+            </div>
+
+            <!-- 2025年 區塊 (換行) -->
+            <div class="schedule-links pgym-links">
+                <!-- 12月按鈕 -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/December.html" class="month-button bg-december">
+                    <span class="month-digit" style="color: #1e40af;">12</span>
+                    <span class="month-name" style="color: #1e3a8a;">December</span>
+                    <span class="month-year" style="color: #1d4ed8;">2025</span>
+                </a>
+                <!-- 11月按鈕 -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/November.html" class="month-button bg-november">
+                    <span class="month-digit" style="color: #3730a3;">11</span>
+                    <span class="month-name" style="color: #312e81;">November</span>
+                    <span class="month-year" style="color: #4338ca;">2025</span>
+                </a>
+                <!-- 10月按鈕 -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/October.html" class="month-button bg-october">
+                    <span class="month-digit" style="color: #854d0e;">10</span>
+                    <span class="month-name" style="color: #713f12;">October</span>
+                    <span class="month-year" style="color: #a16207;">2025</span>
+                </a>
+                <!-- 9月按鈕 -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/September.html" class="month-button bg-september">
+                    <span class="month-digit" style="color: #3f6212;">9</span>
+                    <span class="month-name" style="color: #365314;">September</span>
+                    <span class="month-year" style="color: #4d7c0f;">2025</span>
+                </a>
+                <!-- 8月按鈕 -->
+                <a href="https://guguguuuuu.github.io/chimeiGM/August.html" class="month-button bg-august">
+                    <span class="month-digit" style="color: #9a3412;">8</span>
+                    <span class="month-name" style="color: #7c2d12;">August</span>
+                    <span class="month-year" style="color: #c2410c;">2025</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 區塊三：一般醫學師資培育計畫 -->
+        <div class="training-section">
+            <h2><i class="fa-solid fa-chalkboard-user" style="color: #2a9d8f;"></i>一般醫學師資培育計畫</h2>
+            <div class="plan-container">
+                <!-- 第一格 -->
+                <div class="plan-grid">
+                    <h3>一般醫學教師研習營</h3>
+                    <div class="schedule-links">
+                        <a href="#" data-modal-target="workshop-modal" class="month-button date-button bg-workshop">
+                            <span class="date-main" style="color: #6b21a8;">5/24</span>
+                            <span class="date-year" style="color: #7e22ce;">2025</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- 第二格 -->
+                <div class="plan-grid">
+                    <h3>臨床教學實務訓練</h3>
+                    <div class="schedule-links">
+                        <a href="#" data-modal-target="practice-i-modal" class="month-button bg-plan-i">
+                            <span class="month-digit" style="color: #991b1b;">I</span>
+                            <span class="month-name" style="color: #b91c1c;">第一梯次</span>
+                            <span class="month-year" style="color: #dc2626;">2025/5-7月</span>
+                        </a>
+                        <a href="#" data-modal-target="practice-ii-modal" class="month-button bg-plan-ii">
+                            <span class="month-digit" style="color: #075985;">II</span>
+                            <span class="month-name" style="color: #0369a1;">第二梯次</span>
+                            <span class="month-year" style="color: #0284c7;">2025/7-9月</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 聯絡資訊區塊 -->
+        <div class="contact-info">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/4200-LOGO%20BLUE1.png" alt="教學部 Logo" class="contact-logo">
+            <div class="contact-details">
+                <p><i class="fa-solid fa-user" style="color: #6c757d;"></i>教學部  王嬿茹</p>
+                <p><i class="fa-solid fa-phone" style="color: #2a9d8f;"></i>06-2812811分機57427</p>
+                <p><i class="fa-solid fa-envelope" style="color: #e76f51;"></i>a11017@mail.chimei.org.tw</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 彈出視窗區域 (保持不變) -->
+    <!-- 研習營照片的彈出視窗 -->
+    <div id="workshop-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>一般醫學教師研習營 (2025/5/24)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/7-ACGME01.jpg" alt="研習營議程第一頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/7-ACGME02.jpg" alt="研習營議程第二頁" class="agenda-image">
+        </div>
+    </div>
+
+    <!-- 臨床教學實務訓練 I 的彈出視窗 -->
+    <div id="practice-i-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>臨床教學實務訓練 I (2025/5-7月)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-001.JPG" alt="實務訓練 I 課表第一頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-002.JPG" alt="實務訓練 I 課表第二頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-003.JPG" alt="實務訓練 I 課表第三頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-004.JPG" alt="實務訓練 I 課表第四頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-1-005.JPG" alt="實務訓練 I 課表第五頁" class="agenda-image">
+        </div>
+    </div>
+
+    <!-- 臨床教學實務訓練 II 的彈出視窗 -->
+    <div id="practice-ii-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>臨床教學實務訓練 II (2025/7-9月)</h2>
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-001.JPG" alt="實務訓練 II 課表第一頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-002.JPG" alt="實務訓練 II 課表第二頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-003.JPG" alt="實務訓練 II 課表第三頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-004.JPG" alt="實務訓練 II 課表第四頁" class="agenda-image">
+            <img src="https://raw.githubusercontent.com/guguguuuuu/chimeiGM/main/40%2B7/40-2-005.JPG" alt="實務訓練 II 課表第五頁" class="agenda-image">
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- 通用彈出視窗功能 ---
+            const openModalButtons = document.querySelectorAll('[data-modal-target]');
+            
+            openModalButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.preventDefault(); // 防止 <a> 標籤跳轉
+                    const modalId = button.getAttribute('data-modal-target');
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.style.display = 'flex';
+                    }
+                });
+            });
+
+            const allModals = document.querySelectorAll('.modal');
+            allModals.forEach(modal => {
+                const closeBtn = modal.querySelector('.modal-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        modal.style.display = 'none';
+                    });
+                }
+                // 點擊視窗外部也可關閉
+                window.addEventListener('click', (event) => {
+                    if (event.target == modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
